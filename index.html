@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roni Schwartz — Interior Designer & Creative Direction</title>
+<meta name="description" content="Roni Schwartz — Interior Designer & Creative Direction. Nearly 20 years shaping refined residential and commercial spaces, from concept to execution." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Sacramento&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --wine:#4a0c12;
+    --wine-deep:#380810;
+    --wine-soft:#5c1219;
+    --cream:#f3e7d0;
+    --cream-dim:rgba(243,231,208,.66);
+    --cream-faint:rgba(243,231,208,.35);
+    --line:rgba(243,231,208,.18);
+    --accent:#a9bcc2;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--wine);
+    color:var(--cream);
+    font-family:"Cormorant Garamond",serif;
+    font-size:19px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--cream);color:var(--wine)}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+
+  .display{font-family:"Jost",sans-serif;font-weight:300;letter-spacing:.04em;line-height:1.02}
+  .eyebrow{
+    font-family:"Jost",sans-serif;font-weight:400;
+    font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--cream-dim);
+  }
+  .script{font-family:"Sacramento",cursive;color:var(--accent);font-weight:400}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  section{position:relative}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 40px;transition:padding .4s var(--ease),background .4s var(--ease),backdrop-filter .4s;
+  }
+  header.scrolled{padding:16px 40px;background:rgba(56,8,16,.82);backdrop-filter:blur(12px)}
+  .brand{font-family:"Jost",sans-serif;font-weight:300;font-size:1.05rem;letter-spacing:.34em;text-transform:uppercase}
+  .brand b{font-weight:500}
+  nav{display:flex;gap:38px}
+  nav a{
+    font-family:"Jost",sans-serif;font-weight:300;font-size:.74rem;
+    letter-spacing:.26em;text-transform:uppercase;color:var(--cream-dim);
+    position:relative;padding-bottom:4px;transition:color .3s;
+  }
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--cream);transition:width .35s var(--ease)}
+  nav a:hover{color:var(--cream)}nav a:hover::after{width:100%}
+  .nav-toggle{display:none;background:none;border:0;color:var(--cream);font-size:1.6rem;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{height:100vh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{transform:scale(1.08);animation:kenburns 18s ease-out forwards}
+  @keyframes kenburns{to{transform:scale(1)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(56,8,16,.55) 0%,rgba(56,8,16,.25) 40%,rgba(74,12,18,.92) 100%);}
+  .hero-inner{position:relative;z-index:2;width:100%;padding-bottom:8vh}
+  .hero h1{font-size:clamp(3.4rem,11vw,10rem);font-weight:200;letter-spacing:.06em}
+  .hero .sub{margin-top:6px;font-family:"Jost",sans-serif;font-weight:300;font-size:clamp(.7rem,1.6vw,.95rem);letter-spacing:.4em;text-transform:uppercase;color:var(--cream-dim)}
+  .hero .name{margin-top:18px;font-size:2.6rem;line-height:1}
+  .scrolldown{position:absolute;bottom:34px;right:40px;z-index:3;font-family:"Jost",sans-serif;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);display:flex;align-items:center;gap:12px}
+  .scrolldown .bar{display:inline-block;width:54px;height:1px;background:var(--cream-faint);position:relative;overflow:hidden}
+  .scrolldown .bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:40%;background:var(--cream);animation:slide 2.4s var(--ease) infinite}
+  @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+
+  /* ---------- ABOUT ---------- */
+  .about{padding:130px 0}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+  .portrait{position:relative;aspect-ratio:4/5;overflow:hidden}
+  .portrait::before{content:"";position:absolute;inset:0;border:1px solid var(--line);z-index:2;pointer-events:none;margin:14px}
+  .portrait img{filter:grayscale(100%) contrast(1.02)}
+  .about-body p{margin-top:22px;color:var(--cream-dim);font-weight:300;font-size:1.18rem}
+  .about-body p:first-of-type{margin-top:26px}
+  .about-body .lead{font-size:1.55rem;color:var(--cream);font-weight:300;line-height:1.5}
+  .sig{font-family:"Sacramento",cursive;color:var(--accent);font-size:2.4rem;margin-top:26px;line-height:1}
+  .section-head{margin-bottom:14px}
+  .section-head h2{font-size:clamp(2.4rem,5vw,4rem);font-weight:200;margin-top:8px}
+
+  /* ---------- STATS ---------- */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:54px 30px;text-align:center;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat .num{font-family:"Jost",sans-serif;font-weight:200;font-size:3.4rem;line-height:1}
+  .stat .lab{margin-top:10px;font-family:"Jost",sans-serif;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-dim)}
+
+  /* ---------- PHILOSOPHY ---------- */
+  .philo{padding:150px 0;text-align:center}
+  .philo .big{font-size:clamp(2.6rem,6.5vw,6rem);font-weight:200;letter-spacing:.02em;max-width:14ch;margin:0 auto}
+  .philo blockquote{max-width:760px;margin:48px auto 0;font-style:italic;font-size:1.4rem;font-weight:300;color:var(--cream-dim);line-height:1.6}
+  .philo .sig{font-style:normal;display:block;margin-top:18px;font-size:2.2rem}
+
+  /* ---------- PROCESS ---------- */
+  .process{padding:130px 0}
+  .proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;border-top:1px solid var(--line)}
+  .step{padding:38px 30px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);min-height:280px;transition:background .5s var(--ease)}
+  .step:nth-child(4n+1){border-left:0}
+  .step:hover{background:var(--wine-soft)}
+  .step .no{font-family:"Jost",sans-serif;font-weight:200;font-size:2.6rem;color:var(--cream-faint);line-height:1}
+  .step h3{font-family:"Jost",sans-serif;font-weight:400;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 14px;line-height:1.5}
+  .step p{font-size:1.02rem;color:var(--cream-dim);font-weight:300;line-height:1.6}
+
+  /* ---------- PORTFOLIO ---------- */
+  .work{padding:130px 0}
+  .tabs{display:flex;gap:8px;margin:38px 0 46px;flex-wrap:wrap}
+  .tab{font-family:"Jost",sans-serif;font-weight:300;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--cream-dim);padding:11px 24px;border:1px solid var(--line);border-radius:40px;cursor:pointer;background:none;transition:.35s var(--ease)}
+  .tab:hover{color:var(--cream);border-color:var(--cream-faint)}
+  .tab.active{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:200px;gap:14px}
+  .gallery figure{position:relative;overflow:hidden}
+  .gallery figure img{transition:transform 1.2s var(--ease);filter:saturate(.96)}
+  .gallery figure:hover img{transform:scale(1.06)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 22px 18px;
+    font-family:"Jost",sans-serif;font-weight:300;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+    background:linear-gradient(180deg,transparent,rgba(56,8,16,.9));opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
+  .gallery figure:hover figcaption{opacity:1;transform:none}
+  .g-tall{grid-row:span 2}.g-wide{grid-column:span 3}.g-big{grid-column:span 3;grid-row:span 2}
+  .g-half{grid-column:span 2}
+  .panel{display:none}.panel.active{display:grid}
+
+  /* ---------- CONTACT ---------- */
+  .contact{padding:140px 0 90px;border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end}
+  .contact .big{font-size:clamp(2.6rem,7vw,6.5rem);font-weight:200;line-height:1}
+  .cinfo{display:flex;flex-direction:column;gap:30px}
+  .cline{display:flex;gap:16px;align-items:flex-start}
+  .cline .ar{color:var(--accent);font-family:"Jost",sans-serif;font-size:1.1rem;line-height:1.2}
+  .cline .lab{font-family:"Jost",sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+  .cline .val{font-size:1.3rem;color:var(--cream-dim);transition:color .3s}
+  .cline a:hover .val{color:var(--cream)}
+  .cta-row{margin-top:46px;display:flex;gap:16px;flex-wrap:wrap}
+  .btn{font-family:"Jost",sans-serif;font-weight:300;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    padding:16px 34px;border:1px solid var(--cream);border-radius:40px;transition:.4s var(--ease);cursor:pointer;display:inline-block}
+  .btn:hover{background:var(--cream);color:var(--wine)}
+  .btn.solid{background:var(--cream);color:var(--wine)}
+  .btn.solid:hover{background:transparent;color:var(--cream)}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:70px 0 50px;text-align:center;border-top:1px solid var(--line)}
+  footer .ty{font-size:clamp(2rem,5vw,3.4rem);font-weight:200;letter-spacing:.1em}
+  footer .sig{font-size:2rem;margin-top:8px}
+  footer .meta{margin-top:30px;font-family:"Jost",sans-serif;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-faint)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .about-grid{grid-template-columns:1fr;gap:48px}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-left:0}
+    .proc-grid{grid-template-columns:repeat(2,1fr)}
+    .step:nth-child(2n+1){border-left:0}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+    .g-wide,.g-big,.g-half{grid-column:span 2}.g-big{grid-row:span 2}
+    .contact-grid{grid-template-columns:1fr;gap:40px}
+  }
+  @media(max-width:680px){
+    body{font-size:18px}
+    .wrap{padding:0 24px}
+    header{padding:18px 24px}
+    nav{display:none}
+    nav.open{display:flex;position:fixed;inset:0;background:var(--wine-deep);flex-direction:column;align-items:center;justify-content:center;gap:30px;z-index:55}
+    nav.open a{font-size:1rem}
+    .nav-toggle{display:block;z-index:60}
+    .stats-grid{grid-template-columns:1fr}.stat{border-left:0;border-top:1px solid var(--line)}.stat:first-child{border-top:0}
+    .proc-grid{grid-template-columns:1fr}.step{border-left:0}.step:nth-child(n){border-left:0}
+    .gallery{grid-template-columns:1fr;grid-auto-rows:240px}
+    .g-wide,.g-big,.g-half,.g-tall{grid-column:span 1;grid-row:span 1}
+    .scrolldown{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="brand">RONI&nbsp;<b>SCHWARTZ</b></div>
+  <nav id="nav">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#process">Process</a>
+    <a href="#work">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="menu">☰</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="img/hero-living.jpg" alt="Refined residential interior" /></div>
+  <div class="hero-inner wrap">
+    <div class="eyebrow reveal">Interior Designer&nbsp;&nbsp;|&nbsp;&nbsp;Creative Direction</div>
+    <h1 class="display reveal d1">PORTFOLIO</h1>
+    <div class="name script reveal d2">Roni Schwartz</div>
+  </div>
+  <a href="#about" class="scrolldown">Scroll <span class="bar"></span></a>
+</section>
+
+<!-- ABOUT -->
+<section class="about wrap" id="about">
+  <div class="about-grid">
+    <div class="portrait reveal"><img src="img/roni-portrait.jpg" alt="Roni Schwartz" /></div>
+    <div class="about-body">
+      <div class="section-head reveal">
+        <div class="eyebrow">About</div>
+        <h2 class="display">A concept-driven<br>perspective.</h2>
+      </div>
+      <p class="lead reveal d1">Design has always been part of the way I see and experience the world — where beauty and function coexist, and every element naturally belongs within a composition.</p>
+      <p class="reveal d2">Growing up in a home deeply connected to aesthetics — from grandparents who were tailors with an exceptional eye for craftsmanship — I learned early that design is not only about how something looks, but how it feels, functions, and lives in everyday life.</p>
+      <p class="reveal d2">After earning a B.A. in Economics and an M.B.A. in Business Management, I began my path in the corporate world before choosing a more creative and deeply personal direction in interior design — combining strategic thinking, aesthetics, concept development, material sensitivity, and a lifelong attention to detail.</p>
+      <div class="sig reveal d3">Roni Schwartz</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap"><div class="stats-grid">
+    <div class="stat reveal"><div class="num display">20</div><div class="lab">Years of Experience</div></div>
+    <div class="stat reveal d1"><div class="num display">2</div><div class="lab">Disciplines · Residential &amp; Commercial</div></div>
+    <div class="stat reveal d2"><div class="num display">8</div><div class="lab">Step Design Process</div></div>
+    <div class="stat reveal d3"><div class="num display">∞</div><div class="lab">Attention to Detail</div></div>
+  </div></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="about wrap" id="experience">
+  <div class="about-grid" style="grid-template-columns:1.15fr .85fr">
+    <div class="about-body">
+      <div class="section-head reveal">
+        <div class="eyebrow">My Experience</div>
+        <h2 class="display">Where vision meets<br>industry.</h2>
+      </div>
+      <p class="lead reveal d1">Nearly 20 years across commercial interior design, retail environments, and residential projects — shaped by both creative vision and hands-on industry experience.</p>
+      <p class="reveal d2">My journey began after a meaningful turning point: leaving a developing career in banking to pursue interior design. Alongside my studies, I entered the fashion industry, where I was first introduced to commercial space design — developing a deep understanding of retail environments, customer experience, visual storytelling, and the relationship between aesthetics and business performance.</p>
+      <p class="reveal d2">From local fashion companies to international brands — across fast fashion, high-end, and luxury — I gained experience at every layer of the retail world, from visual merchandising to concept development and execution. Alongside my commercial work, I lead residential projects from thoughtful renovations to homes planned from the ground up.</p>
+    </div>
+    <div class="portrait reveal d1" style="aspect-ratio:3/4"><img src="img/comm-cafe.jpg" alt="Commercial retail design" style="filter:none" /></div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philo wrap">
+  <h2 class="big display reveal">For me, strong design must serve the purpose — home or business — and the people behind it.</h2>
+  <blockquote class="reveal d1">“I believe in thoughtful, purposeful design where clarity, functionality, and aesthetics come together seamlessly. Because great design is not only about how a space looks, but how it feels, functions, and elevates the everyday experience of the people who live, work, and connect within it.”
+  <span class="sig script">Roni Schwartz</span></blockquote>
+</section>
+
+<!-- PROCESS -->
+<section class="process wrap" id="process">
+  <div class="section-head reveal">
+    <div class="eyebrow">From Concept to Execution</div>
+    <h2 class="display">The interior design process.</h2>
+  </div>
+  <div class="proc-grid">
+    <div class="step reveal"><div class="no display">01</div><h3>Consultation, Brief &amp; Alignment</h3><p>Understanding the client's needs, project goals, intended use, budget, timeline, and design objectives — with consideration for lifestyle, user experience, and brand identity.</p></div>
+    <div class="step reveal d1"><div class="no display">02</div><h3>Site Assessment &amp; Space Analysis</h3><p>Review of existing plans and spatial data, site measurements, documentation, and identification of opportunities and constraints with attention to flow and function.</p></div>
+    <div class="step reveal d2"><div class="no display">03</div><h3>Concept Development</h3><p>A tailored design language — style, atmosphere, materiality, color palette, and visual identity — aligned with the users and supported by curated mood boards.</p></div>
+    <div class="step reveal d3"><div class="no display">04</div><h3>Space Planning &amp; Layout</h3><p>Functional planning, zoning, circulation flow, furniture layout, storage solutions, and optimization of the overall user experience.</p></div>
+    <div class="step reveal"><div class="no display">05</div><h3>Materials, Finishes &amp; Furniture</h3><p>Selection of materials, flooring, wall finishes, lighting, millwork, furniture, and complementary elements — aligned with concept, durability, and budget.</p></div>
+    <div class="step reveal d1"><div class="no display">06</div><h3>Curated Shopping &amp; Selection Days</h3><p>Guided selection days organized by phase — from fixed finishes to furniture, lighting, textiles, and finally accessories and styling details.</p></div>
+    <div class="step reveal d2"><div class="no display">07</div><h3>Supervision &amp; Coordination</h3><p>Ongoing site support, coordination with suppliers and contractors, real-time problem solving, and design oversight for accurate execution.</p></div>
+    <div class="step reveal d3"><div class="no display">08</div><h3>Final Styling &amp; Completion</h3><p>Layering and final curation of furniture, lighting, textiles, decorative and branding elements to create a cohesive, functional, and refined space.</p></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="work wrap" id="work">
+  <div class="section-head reveal">
+    <div class="eyebrow">Selected Work</div>
+    <h2 class="display">Portfolio.</h2>
+  </div>
+  <div class="tabs reveal d1">
+    <button class="tab active" data-panel="all">All</button>
+    <button class="tab" data-panel="commercial">Commercial &amp; Retail</button>
+    <button class="tab" data-panel="residential">Residential</button>
+    <button class="tab" data-panel="virtual">Virtual &amp; Concept</button>
+  </div>
+
+  <!-- ALL -->
+  <div class="gallery panel active reveal d1" data-panel="all">
+    <figure class="g-big"><img src="img/hero-living.jpg" alt=""><figcaption>Residential · Open Living</figcaption></figure>
+    <figure class="g-half g-tall"><img src="img/comm-bar.jpg" alt=""><figcaption>Commercial · Hospitality</figcaption></figure>
+    <figure class="g-half"><img src="img/res-stairs.jpg" alt=""><figcaption>Residential · Atrium</figcaption></figure>
+    <figure class="g-wide"><img src="img/res-exterior.jpg" alt=""><figcaption>Residential · Architecture</figcaption></figure>
+    <figure class="g-wide"><img src="img/comm-retail.jpg" alt=""><figcaption>Commercial · Retail</figcaption></figure>
+    <figure class="g-wide"><img src="img/virtual-concept.jpg" alt=""><figcaption>Virtual · Retail Concept</figcaption></figure>
+  </div>
+
+  <!-- COMMERCIAL -->
+  <div class="gallery panel" data-panel="commercial">
+    <figure class="g-big"><img src="img/comm-bar.jpg" alt=""><figcaption>Hospitality · Bar &amp; Lounge</figcaption></figure>
+    <figure class="g-half g-tall"><img src="img/comm-retail.jpg" alt=""><figcaption>Retail · Flagship Store</figcaption></figure>
+    <figure class="g-half"><img src="img/comm-cafe.jpg" alt=""><figcaption>Café · Factory 54</figcaption></figure>
+    <figure class="g-wide"><img src="img/comm-extra.jpg" alt=""><figcaption>Commercial · Concept</figcaption></figure>
+  </div>
+
+  <!-- RESIDENTIAL -->
+  <div class="gallery panel" data-panel="residential">
+    <figure class="g-big"><img src="img/hero-living.jpg" alt=""><figcaption>Open-Plan Living</figcaption></figure>
+    <figure class="g-half g-tall"><img src="img/res-exterior.jpg" alt=""><figcaption>Architecture &amp; Facade</figcaption></figure>
+    <figure class="g-half"><img src="img/res-stairs.jpg" alt=""><figcaption>Atrium &amp; Staircase</figcaption></figure>
+  </div>
+
+  <!-- VIRTUAL -->
+  <div class="gallery panel" data-panel="virtual">
+    <figure class="g-big"><img src="img/virtual-concept.jpg" alt=""><figcaption>Virtual Retail Environment</figcaption></figure>
+    <figure class="g-half g-tall"><img src="img/virtual-2.jpg" alt=""><figcaption>Digital Space · Study</figcaption></figure>
+    <figure class="g-half"><img src="img/virtual-3.jpg" alt=""><figcaption>Digital Space · Study</figcaption></figure>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact wrap" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="eyebrow reveal">Get in touch</div>
+      <h2 class="big display reveal d1">Let's design something exceptional.</h2>
+      <div class="cta-row reveal d2">
+        <a class="btn solid" href="mailto:roni.schwartz7@gmail.com">Start a Project</a>
+        <a class="btn" href="https://instagram.com/design_concept_vm" target="_blank" rel="noopener">View Instagram</a>
+      </div>
+    </div>
+    <div class="cinfo reveal d1">
+      <a href="tel:+972549702121"><div class="cline"><span class="ar">↗</span><div><div class="lab">Phone</div><div class="val">+972 54-970-2121</div></div></div></a>
+      <a href="mailto:roni.schwartz7@gmail.com"><div class="cline"><span class="ar">↗</span><div><div class="lab">Email</div><div class="val">roni.schwartz7@gmail.com</div></div></div></a>
+      <a href="https://instagram.com/design_concept_vm" target="_blank" rel="noopener"><div class="cline"><span class="ar">↗</span><div><div class="lab">Social Media</div><div class="val">@design_concept_vm</div></div></div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ty display">THANK YOU</div>
+  <div class="sig script">Roni Schwartz</div>
+  <div class="meta">Interior Designer &amp; Creative Direction · © 2026</div>
+</footer>
+
+<script>
+  // nav scroll state
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+
+  // mobile menu
+  const nav=document.getElementById('nav'),tg=document.getElementById('navToggle');
+  tg.addEventListener('click',()=>nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // portfolio tabs
+  const tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');
+    const p=t.dataset.panel;
+    panels.forEach(pl=>{
+      const on=pl.dataset.panel===p;
+      pl.classList.toggle('active',on);
+      if(on){pl.classList.remove('in');void pl.offsetWidth;pl.classList.add('in')}
+    });
+  }));
+</script>
+</body>
+</html>
